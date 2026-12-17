@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <title>Moody</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 图标精灵 -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z"/><path d="M12 14v7"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></symbol>
+    <symbol id="i-min" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6l9 6-9 6V6z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 5v6h6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+
+    <!-- 顶栏（可拖动区域） -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">♡</span>
+        <span class="brand-name">moody</span>
+        <span class="brand-sub" id="brandSub">陪你慢慢来</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnPin" title="窗口置顶" aria-label="窗口置顶"><svg><use href="#i-pin"/></svg></button>
+        <button class="icon-btn" id="btnCollapse" title="折叠收窄" aria-label="折叠收窄"><svg><use href="#i-collapse"/></svg></button>
+        <button class="icon-btn" id="btnMin" title="最小化到托盘" aria-label="最小化到托盘"><svg><use href="#i-min"/></svg></button>
+        <button class="icon-btn" id="btnClose" title="隐藏到托盘" aria-label="隐藏到托盘"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+
+    <!-- 内容区 -->
+    <main class="content" id="content">
+
+      <!-- 今日 -->
+      <section class="view active" data-view="today">
+        <div class="hello">
+          <div class="hello-date" id="helloDate">今天</div>
+          <div class="hello-word" id="helloWord">慢慢来，也很好。</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">今天的心情</span>
+            <span class="card-hint" id="moodHint">轻轻点一下就好</span>
+          </div>
+          <div class="moods" id="moods"></div>
+          <div class="streak">
+            <span id="streakText">已连续打卡 0 天</span>
+            <div class="week" id="week"></div>
+          </div>
+        </div>
+
+        <div class="card quote-card">
+          <button class="icon-btn soft" id="btnQuote" title="换一句" aria-label="换一句"><svg><use href="#i-refresh"/></svg></button>
+          <div class="quote-mark">“</div>
+          <div class="quote-text" id="quoteText">今天也辛苦啦。</div>
+          <div class="quote-from" id="quoteFrom">— 给自己的一句话</div>
+        </div>
+
+        <div class="card overview">
+          <div class="ov-item"><div class="ov-num" id="ovTodo">0</div><div class="ov-label">待办剩余</div></div>
+          <div class="ov-sep"></div>
+          <div class="ov-item"><div class="ov-num" id="ovNote">0</div><div class="ov-label">碎碎念</div></div>
+          <div class="ov-sep"></div>
+          <div class="ov-item"><div class="ov-num" id="ovTimer">—</div><div class="ov-label">专注状态</div></div>
+        </div>
+        <div class="foot" id="footInfo">Moody · 数据只保存在这台电脑上</div>
+      </section>
+
+      <!-- 碎碎念 -->
+      <section class="view" data-view="notes">
+        <div class="card grow-card">
+          <div class="card-head">
+            <span class="card-title">碎碎念</span>
+            <span class="card-hint">只有你自己看得到</span>
+          </div>
+          <textarea id="noteInput" class="soft-input" rows="3" maxlength="140" placeholder="此刻在想什么呀…"></textarea>
+          <div class="input-foot">
+            <span class="counter" id="noteCount">0 / 140</span>
+            <button class="btn primary" id="btnNote">记一笔</button>
+          </div>
+        </div>
+        <div class="list-title"><span>最近记下的</span><span id="noteTotal">共 0 条</span></div>
+        <div class="list" id="noteList"></div>
+      </section>
+
+      <!-- 待办 -->
+      <section class="view" data-view="todos">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">小小待办</span>
+            <span class="card-hint">做完就轻轻划掉</span>
+          </div>
+          <div class="inline-input">
+            <input id="todoInput" class="soft-input" maxlength="60" placeholder="加一件小事…" />
+            <button class="btn primary round" id="btnTodo" title="添加" aria-label="添加"><svg><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="progress-line"><span id="todoProgressText">还没有待办，轻松一下</span></div>
+          <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="list-title"><span>清单</span><span id="todoTotal">0 件</span></div>
+        <div class="list" id="todoList"></div>
+      </section>
+
+      <!-- 倒计时 -->
+      <section class="view" data-view="focus">
+        <div class="card timer-card">
+          <div class="card-head">
+            <span class="card-title">安静一会儿</span>
+            <span class="card-hint" id="timerLabel">5 分钟</span>
+          </div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 160 160">
+              <circle class="ring-bg" cx="80" cy="80" r="68"></circle>
+              <circle class="ring-fill" id="ringFill" cx="80" cy="80" r="68"></circle>
+            </svg>
+            <div class="ring-center">
+              <div class="time" id="timeText">05:00</div>
+              <div class="time-sub" id="timeSub">准备开始</div>
+            </div>
+          </div>
+          <div class="presets" id="presets"></div>
+          <div class="custom-row">
+            <span>自定义</span>
+            <input type="number" id="customMin" min="1" max="180" value="8" />
+            <span>分钟</span>
+            <button class="btn ghost" id="btnCustom">设定</button>
+          </div>
+          <div class="timer-actions">
+            <button class="btn primary wide" id="btnStart"><svg><use href="#i-play"/></svg><span>开始</span></button>
+            <button class="btn ghost wide" id="btnReset"><svg><use href="#i-reset"/></svg><span>重置</span></button>
+          </div>
+        </div>
+        <div class="foot">结束后会轻轻提醒你，记得起身喝口水 𖠋</div>
+      </section>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="tabbar" id="tabbar">
+      <button class="tab active" data-tab="today"><span class="tab-emoji">🌤</span><span>今日</span></button>
+      <button class="tab" data-tab="notes"><span class="tab-emoji">🫧</span><span>心事</span></button>
+      <button class="tab" data-tab="todos"><span class="tab-emoji">🌱</span><span>清单</span></button>
+      <button class="tab" data-tab="focus"><span class="tab-emoji">⏳</span><span>专注</span></button>
+    </nav>
+
+    <!-- 折叠后的窄条 -->
+    <div class="mini" id="mini">
+      <button class="mini-expand" id="btnExpand" title="展开" aria-label="展开"><svg><use href="#i-expand"/></svg></button>
+      <div class="mini-emoji" id="miniMood">🌿</div>
+      <div class="mini-divider"></div>
+      <div class="mini-cell"><div class="mini-k">专注</div><div class="mini-v" id="miniTimer">05:00</div></div>
+      <div class="mini-cell"><div class="mini-k">待办</div><div class="mini-v" id="miniTodo">0</div></div>
+      <div class="mini-cell"><div class="mini-k">打卡</div><div class="mini-v" id="miniStreak">0天</div></div>
+      <div class="mini-heart">♡</div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
