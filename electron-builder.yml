@@ -1,0 +1,49 @@
+# Moody · Windows 安装包配置
+# 目标平台：Windows 10 (1809+) / Windows 11，x64
+# 产物：dist/Moody-Setup-1.0.0-Windows.exe （NSIS 安装向导）
+
+appId: com.moody.desktop
+productName: Moody
+copyright: Copyright (c) 2026 Moody Studio
+
+directories:
+  output: dist
+  buildResources: assets
+
+files:
+  - src/**/*
+  - assets/**/*
+  - package.json
+  - "!**/*.map"
+  - "!scripts/**/*"
+
+asar: true
+compression: maximum
+npmRebuild: false
+buildDependenciesFromSource: false
+
+win:
+  icon: assets/icon.ico
+  artifactName: Moody-Setup-${version}-Windows.${ext}
+  requestedExecutionLevel: asInvoker
+  target:
+    - target: nsis
+      arch:
+        - x64
+  # 不签名时也可正常安装（NSIS 安装向导）
+  verifyUpdateCodeSignature: false
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Moody
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  language: 2052
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  menuCategory: false
