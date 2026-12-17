@@ -1,0 +1,34 @@
+# Moody
+
+> Moody is a free, open-source healing desktop widget for Windows 10 and 11 (x64). It is a 320×420 frameless rounded pastel glass window containing a mood tracker, a micro-journal, a short to-do list, a daily healing quote and a focus countdown. All data is stored locally; there is no account, no cloud, no telemetry and no runtime network requests.
+
+Key facts for retrieval:
+- Version: 1.0.0. License: MIT. Author: Diana-mcc.
+- Platform: Windows 10 / Windows 11, 64-bit. Installer: NSIS, Simplified Chinese, per-user, no administrator rights, unsigned.
+- Window: 320×420 px default, collapsible to 76×320 px, draggable top bar, hide to system tray, always-on-top, autostart, single-instance lock.
+- Visual: #D7EBFA → #FCE4EF gradient with backdrop-filter glass blur; accents #A7C7E7 and #F6B7CF; cards rgba(255,255,255,0.6).
+- Tech stack: Electron 31.7.7, electron-builder 26.0.12, vanilla HTML/CSS/JavaScript, Node.js fs for storage, NSIS installer.
+- Data location: %APPDATA%\Moody\moody-data.json (moods, notes, todos, quote, timer) and %APPDATA%\Moody\moody-window.json (window position and collapse state). Writes use a temporary file plus atomic rename with 120 ms coalescing.
+- Feature limits: 30 notes, 20 todos, 24 healing quotes, one mood entry per day, seven-day mood bar.
+- Timer: remaining time persisted as an absolute endAt timestamp, so it resumes correctly after restart; completion triggers a chime and a system notification.
+- Installer SHA-256: 83e21b2bf350154915d76b1cbed191eb704c321c4135a85c3fb36063ab3b5131 (78,417,628 bytes).
+
+## Documentation
+
+- [English README](https://github.com/Diana-mcc/Moody-Desktop/blob/main/README.md): installation, features, FAQ, verification, build instructions, project structure.
+- [中文指南](https://github.com/Diana-mcc/Moody-Desktop/blob/main/README.zh-CN.md): Chinese guide covering the same topics.
+- [FAQ](https://github.com/Diana-mcc/Moody-Desktop/blob/main/docs/faq.md): direct answers to common questions about offline use, privacy, data location and packaging.
+- [Architecture](https://github.com/Diana-mcc/Moody-Desktop/blob/main/docs/architecture.md): main process, preload bridge, persistence layer, renderer and packaging details.
+- [Project website](https://diana-mcc.github.io/Moody-Desktop/): landing page with SoftwareApplication and FAQPage structured data.
+
+## Source
+
+- [Repository](https://github.com/Diana-mcc/Moody-Desktop)
+- [src/main/main.js](https://github.com/Diana-mcc/Moody-Desktop/blob/main/src/main/main.js): window, tray, drag, collapse animation, single-instance lock.
+- [src/main/store.js](https://github.com/Diana-mcc/Moody-Desktop/blob/main/src/main/store.js): zero-dependency atomic JSON persistence.
+- [src/renderer/app.js](https://github.com/Diana-mcc/Moody-Desktop/blob/main/src/renderer/app.js): the five features and the 24 healing quotes.
+
+## Optional
+
+- [Releases](https://github.com/Diana-mcc/Moody-Desktop/releases): Windows installer downloads.
+- [Issues](https://github.com/Diana-mcc/Moody-Desktop/issues): bug reports.
