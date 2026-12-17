@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moody — Healing Desktop Widget for Windows 10/11 | Mood Tracker, Journal, Todo & Focus Timer</title>
+<meta name="description" content="Moody is a free, open-source pastel glass desktop widget for Windows 10 and 11. Mood check-ins, fleeting notes, a short to-do list, daily healing quotes and a focus countdown — 100% local, offline, no account, no telemetry.">
+<meta name="keywords" content="Moody, healing desktop widget, mood tracker, Windows 10, Windows 11, Electron, glassmorphism, desktop pet, journal app, todo list, pomodoro timer, local-first, offline, pastel UI, open source, 治愈系, 心情打卡, 桌面悬浮窗">
+<meta name="author" content="Diana-mcc">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://diana-mcc.github.io/Moody-Desktop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moody">
+<meta property="og:title" content="Moody — A small calm window on your Windows desktop">
+<meta property="og:description" content="A free, open-source pastel glass desktop widget: mood check-ins, notes, todos, daily healing quotes and a focus timer. All data stays on your PC.">
+<meta property="og:url" content="https://diana-mcc.github.io/Moody-Desktop/">
+<meta property="og:image" content="https://raw.githubusercontent.com/Diana-mcc/Moody-Desktop/main/assets/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Moody — Healing Desktop Widget for Windows">
+<meta name="twitter:description" content="Pastel glass mood tracker, journal, todo, daily quote and focus timer. Local-first and open source.">
+<link rel="icon" href="https://raw.githubusercontent.com/Diana-mcc/Moody-Desktop/main/assets/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Moody",
+  "alternateName": ["Moody 心情小窗", "Moody Desktop"],
+  "description": "A free, open-source healing desktop widget for Windows 10 and 11 that combines a mood tracker, micro-journal, short to-do list, daily healing quotes and a focus countdown in a 320x420 frameless pastel glass window. All data is stored locally.",
+  "applicationCategory": "DesktopApplication",
+  "applicationSubCategory": "Mood tracker / Desktop widget",
+  "operatingSystem": "Windows 10, Windows 11 (x64)",
+  "softwareVersion": "1.0.0",
+  "url": "https://diana-mcc.github.io/Moody-Desktop/",
+  "downloadUrl": "https://github.com/Diana-mcc/Moody-Desktop/releases/download/v1.0.0/Moody-Setup-1.0.0-Windows.exe",
+  "codeRepository": "https://github.com/Diana-mcc/Moody-Desktop",
+  "license": "https://opensource.org/licenses/MIT",
+  "programmingLanguage": "JavaScript, HTML, CSS",
+  "runtimePlatform": "Electron 31.7.7",
+  "author": { "@type": "Person", "name": "Diana-mcc", "url": "https://github.com/Diana-mcc" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": "Mood check-in with streak and 7-day chart; fleeting-notes journal; short to-do list; daily healing quote; focus countdown with restart-safe timer; collapsible frameless window; system tray; local JSON persistence",
+  "screenshot": "https://raw.githubusercontent.com/Diana-mcc/Moody-Desktop/main/assets/icon.png",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is Moody?", "acceptedAnswer": { "@type": "Answer", "text": "Moody is a free, open-source Electron desktop widget for Windows 10 and 11. It places a 320x420 frameless rounded pastel glass window on the desktop containing a mood tracker, a micro-journal, a short to-do list, a daily healing quote and a focus countdown." } },
+    { "@type": "Question", "name": "Does Moody work offline and where is my data stored?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Moody makes no network requests at runtime. Moods, notes, todos, quote state and timer state are saved to %APPDATA%\\Moody\\moody-data.json; window position and collapse state to moody-window.json. Writes use a temporary file plus atomic rename with 120 ms coalescing." } },
+    { "@type": "Question", "name": "Does Moody require an account or collect telemetry?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no login, no analytics, no telemetry and no external service. All code runs locally in the Electron process." } },
+    { "@type": "Question", "name": "Which Windows versions does Moody support?", "acceptedAnswer": { "@type": "Answer", "text": "Windows 10 and Windows 11, 64-bit. The NSIS installer targets x64, installs for the current user and needs no administrator rights." } },
+    { "@type": "Question", "name": "How do I build Moody from source?", "acceptedAnswer": { "@type": "Answer", "text": "On Windows x64 with Node.js 22 or later: git clone the repository, run npm ci, then npm start for development or npm run dist to produce the NSIS installer and dist/win-unpacked/." } }
+  ]
+}
+</script>
+<style>
+  :root { --blue:#D7EBFA; --pink:#FCE4EF; --accent-blue:#A7C7E7; --accent-pink:#F6B7CF; --ink:#4a5563; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif; color:var(--ink);
+         background:linear-gradient(135deg,var(--blue) 0%,#eae6f6 50%,var(--pink) 100%); min-height:100vh; line-height:1.7; }
+  .wrap { max-width:920px; margin:0 auto; padding:56px 24px 80px; }
+  .card { background:rgba(255,255,255,.6); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+          border:1px solid rgba(255,255,255,.8); border-radius:24px; padding:36px; margin-bottom:24px;
+          box-shadow:0 12px 40px rgba(140,160,190,.16); }
+  h1 { font-size:2.4rem; margin:0 0 12px; font-weight:650; letter-spacing:.5px; }
+  h2 { font-size:1.35rem; margin:0 0 14px; font-weight:600; }
+  h3 { font-size:1.05rem; margin:22px 0 6px; font-weight:600; }
+  p { margin:0 0 14px; }
+  .lead { font-size:1.08rem; }
+  .tag { display:inline-block; background:rgba(167,199,231,.55); color:#3c5876; border-radius:999px;
+         padding:4px 14px; font-size:.82rem; margin:0 6px 8px 0; }
+  .btns { margin-top:20px; }
+  a.btn { display:inline-block; text-decoration:none; color:#3c5876; background:#fff; border-radius:999px;
+          padding:11px 22px; margin:0 10px 10px 0; font-weight:600; box-shadow:0 4px 14px rgba(140,160,190,.18); }
+  a.btn.primary { background:linear-gradient(90deg,var(--accent-blue),var(--accent-pink)); color:#fff; }
+  a { color:#5b7fa6; }
+  table { width:100%; border-collapse:collapse; font-size:.94rem; }
+  th,td { text-align:left; padding:9px 10px; border-bottom:1px solid rgba(120,140,170,.18); vertical-align:top; }
+  th { color:#3c5876; font-weight:600; }
+  code { background:rgba(167,199,231,.35); border-radius:6px; padding:2px 6px; font-size:.9em; }
+  ul { margin:0 0 14px; padding-left:22px; }
+  footer { text-align:center; font-size:.86rem; opacity:.75; margin-top:30px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+  .mini { background:rgba(255,255,255,.5); border-radius:16px; padding:16px; }
+  .mini strong { display:block; margin-bottom:4px; color:#3c5876; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="card">
+    <span class="tag">Windows 10 / 11</span><span class="tag">Open source · MIT</span><span class="tag">Local-first</span><span class="tag">Electron</span>
+    <h1>Moody · 心情小窗</h1>
+    <p class="lead"><strong>Moody is a free, open-source healing desktop widget for Windows 10 and 11 (x64).</strong> It stays on your desktop as a 320×420 frameless, rounded, pastel glass window for mood check-ins, fleeting thoughts, a short to-do list, a daily comforting quote and a focus countdown. All data is saved locally — no account, no cloud, no telemetry.</p>
+    <p><strong>Moody（心情小窗）</strong>是一款开源的 Windows 桌面治愈系悬浮小应用，淡蓝到淡粉的渐变毛玻璃界面，功能包含心情打卡、碎碎念、简短待办、每日治愈短句与专注倒计时，全部数据本地持久化保存。</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/Diana-mcc/Moody-Desktop/releases/download/v1.0.0/Moody-Setup-1.0.0-Windows.exe">Download for Windows x64 · v1.0.0</a>
+      <a class="btn" href="https://github.com/Diana-mcc/Moody-Desktop">Source on GitHub</a>
+      <a class="btn" href="https://github.com/Diana-mcc/Moody-Desktop/blob/main/README.zh-CN.md">中文指南</a>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>What is Moody?</h2>
+    <p>Moody is a small, calm companion window built with Electron 31.7.7 and vanilla HTML/CSS/JavaScript. Its interface uses a <code>#D7EBFA → #FCE4EF</code> gradient with <code>backdrop-filter</code> glass blur, low-saturation accents <code>#A7C7E7</code> and <code>#F6B7CF</code>, and <code>rgba(255,255,255,0.6)</code> cards. It is intentionally light and easy on the eyes.</p>
+    <div class="grid">
+      <div class="mini"><strong>Mood check-in</strong>One entry per day, a streak counter and a seven-day bar chart.</div>
+      <div class="mini"><strong>Fleeting notes</strong>Up to 30 timestamped micro-journal entries with one-click delete.</div>
+      <div class="mini"><strong>Short to-do list</strong>Up to 20 tasks, Enter to add, tick to complete, progress counter.</div>
+      <div class="mini"><strong>Daily healing quote</strong>24 original short lines, date-stable, with a "换一句" button.</div>
+      <div class="mini"><strong>Focus countdown</strong>Preset or custom duration, circular ring, chime and notification, restart-safe via <code>endAt</code>.</div>
+      <div class="mini"><strong>Window behaviour</strong>Drag, collapse to 76×320, hide to tray, always-on-top, autostart, single instance.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How do I get Moody on my Windows desktop?</h2>
+    <ol>
+      <li>Download the <a href="https://github.com/Diana-mcc/Moody-Desktop/releases/download/v1.0.0/Moody-Setup-1.0.0-Windows.exe">v1.0.0 installer</a> (Windows 10/11 x64). The NSIS wizard is in Simplified Chinese, installs for the current user and needs no administrator rights.</li>
+      <li>Start Moody. Drag the top bar to move the window; click <code>–</code> to hide it to the system tray and click the tray icon to bring it back.</li>
+      <li>Use the collapse button for a 76×320 strip, and the tray menu for always-on-top, autostart and quit.</li>
+    </ol>
+    <p>A portable build is produced by <code>npm run pack</code>: <code>dist/win-unpacked/Moody.exe</code> runs without installing.</p>
+  </section>
+
+  <section class="card">
+    <h2>Frequently asked questions</h2>
+    <h3>Does Moody work offline? Where does it save my data?</h3>
+    <p>Yes. Moody makes no network requests at runtime. Data is written to <code>%APPDATA%\Moody\moody-data.json</code>; window position and collapse state to <code>%APPDATA%\Moody\moody-window.json</code>. Writes use a temporary file plus atomic rename with 120 ms coalescing, so a crash cannot corrupt the store.</p>
+    <h3>Does Moody collect telemetry or require an account?</h3>
+    <p>No. There is no login, no analytics, no telemetry and no external service.</p>
+    <h3>Why does Windows warn about an unknown publisher?</h3>
+    <p>The installer is unsigned. Choose <strong>More info → Run anyway</strong>, or verify the SHA-256 checksum <code>83e21b2bf350154915d76b1cbed191eb704c321c4135a85c3fb36063ab3b5131</code> before running it.</p>
+    <h3>How do I build from source?</h3>
+    <p>On Windows x64 with Node.js 22 or later: <code>git clone</code>, <code>npm ci</code>, then <code>npm start</code> for development or <code>npm run dist</code> for the NSIS installer. See the <a href="https://github.com/Diana-mcc/Moody-Desktop#build-from-source">README</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Technical facts</h2>
+    <table>
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>Version</td><td>1.0.0</td></tr>
+      <tr><td>Platform</td><td>Windows 10 / Windows 11, x64</td></tr>
+      <tr><td>Window size</td><td>320×420 px, collapsed 76×320 px</td></tr>
+      <tr><td>Runtime / tooling</td><td>Electron 31.7.7, electron-builder 26.0.12, NSIS</td></tr>
+      <tr><td>Frontend</td><td>Vanilla HTML, CSS, JavaScript (no framework)</td></tr>
+      <tr><td>Storage</td><td>Local JSON in <code>%APPDATA%\Moody</code>, atomic writes</td></tr>
+      <tr><td>Installer</td><td>78,417,628 bytes, unsigned, per-user, Simplified Chinese</td></tr>
+      <tr><td>License</td><td>MIT</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    Moody 1.0.0 · MIT · <a href="llms.txt">llms.txt</a> · <a href="https://github.com/Diana-mcc/Moody-Desktop/blob/main/docs/faq.md">Full FAQ</a> · <a href="https://github.com/Diana-mcc/Moody-Desktop/blob/main/docs/architecture.md">Architecture</a>
+  </footer>
+</div>
+</body>
+</html>
