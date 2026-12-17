@@ -1,0 +1,21 @@
+{
+  "name": "moody",
+  "version": "1.0.0",
+  "description": "Moody · 一款轻量治愈系桌面悬浮小应用",
+  "main": "src/main/main.js",
+  "author": "Moody Studio",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "pack": "electron-builder --dir --win --x64"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "26.0.12"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
