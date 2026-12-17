@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diana-mcc.github.io/Moody-Desktop/sitemap.xml
